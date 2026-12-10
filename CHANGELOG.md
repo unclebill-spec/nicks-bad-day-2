@@ -2,6 +2,9 @@
 
 All notable changes to Nick's Very Bad, Terrible Bad Day Part II. Dates are America/New_York.
 
+## 2026-12-09: offline reload
+- Service worker `nbd2-app-v27` precaches the shell, caches any same-origin file up to 12 MB, and copies the previous cache forward so a reload works offline.
+
 ## 2026-10-23: v0.16 "Rooftop Helipad" (Bill: windy night sky, neon landing lights, a rogue Life Flight crew)
 - **THE ROOF: HELIPAD** (`LEVEL8`, LEVELS index 7, id 8, `?level=8`), after the Night Shift and before the Garage. 3:00 AM.
   Night skyline, HVAC units, a windsock and an antenna mast with blinking red beacons, LIFE FLITE/HELIPAD/ROOF neons, and two H pads ringed with live blue/violet/red landing lights that glow and cast light.

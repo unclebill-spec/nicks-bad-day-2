@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__bip = e; });
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then((reg) => { const send = () => { try { const sw = reg.active || navigator.serviceWorker.controller; if (!sw) return; sw.postMessage({ type: 'cache-urls', urls: performance.getEntriesByType('resource').map((e) => e.name).concat(location.href).filter((u) => { try { return new URL(u).origin === location.origin; } catch (e2) { return false; } }) }); } catch (e2) {} }; send(); setTimeout(send, 2500); setTimeout(send, 12000); }).catch(() => {}); });
 </script>
 <link rel="stylesheet" href="src/style.css">
 </head>
