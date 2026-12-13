@@ -56,6 +56,12 @@ async function precacheAll() {
     const cache = await caches.open(CACHE);
     const paths = dedupe(await loadPrecacheList());
     await runPool(paths, PRECACHE_CONCURRENCY, (path) => putFresh(cache, path));
+    // One retry pass for files a transient network error skipped, so a first visit ends with a full cache.
+    const missing = [];
+    for (const path of paths) {
+      try { if (!(await cache.match(canonical(path), { ignoreSearch: true }))) missing.push(path); } catch (err) {}
+    }
+    await runPool(missing, PRECACHE_CONCURRENCY, (path) => putFresh(cache, path));
   } catch (err) {
     console.warn('precache failed', err);
   }

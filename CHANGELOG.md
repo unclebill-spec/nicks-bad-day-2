@@ -3,7 +3,7 @@
 All notable changes to Nick's Very Bad, Terrible Bad Day Part II. Dates are America/New_York.
 
 ## 2026-12-12: offline audio warmup
-- Service worker `nbd2-app-v28` precaches the boot set on install (shell, icons, fonts, `src`, `kit`, `art`, every sfx wav, and every music mp3). A first visit can reload offline with the title theme already cached. Range requests for `.mp3`, `.wav` and `.ogg` are answered from that full file (206, or 416 when the range starts past the end). No gameplay change.
+- Service worker `nbd2-app-v28` precaches the boot set on install (shell, icons, fonts, `src`, `kit`, `art`, every sfx wav, and every music mp3). A first visit can reload offline with the title theme already cached. Install retries any file a transient network error skipped. Range requests for `.mp3`, `.wav` and `.ogg` are answered from that full file (206, or 416 when the range starts past the end). No gameplay change.
 
 ## 2026-12-09: offline reload
 - Service worker `nbd2-app-v27` precaches the shell, caches any same-origin file up to 12 MB, and copies the previous cache forward so a reload works offline.
