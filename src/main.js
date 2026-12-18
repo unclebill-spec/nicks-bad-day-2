@@ -43,7 +43,7 @@ function applyRes(D) {
   if (!G.buf) return;
   const VH = D.res === 'retro' ? 240 : 224;
   const VW = Math.max(300, Math.min(480, Math.round(VH * D.aspect)));
-  const dpr = Math.min(devicePixelRatio || 1, 3);
+  const dpr = Math.min(devicePixelRatio || 1, 2);
   let k = Math.max(1, Math.round(D.h * dpr / VH));
   if (D.res === 'retro') k = 1; else if (D.res === 'p720') k = 3; else if (D.res === 'p1080') k = 5; else k = Math.min(k, D.res === 'phone' ? 4 : 6);
   resize(VW, VH, k);

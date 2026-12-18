@@ -24,7 +24,7 @@ export async function initSound(vol) {
   S.mus = S.ctx.createGain(); S.mus.connect(S.master); S.fx = S.ctx.createGain(); S.fx.connect(S.master);
   setVolumes();
   try { S.loops = await (await fetch('audio/music/music.json')).json(); } catch (e) { S.loops = {}; }
-  await Promise.all(SFX.map(async (n) => { try { S.buf[n] = await decode(`audio/sfx/${n}.wav`); } catch (e) { /* missing sound is not fatal */ } }));
+  await Promise.all(SFX.map(async (n) => { try { S.buf[n] = await decode(`audio/sfx/${n}.m4a`); } catch (e) { /* missing sound is not fatal */ } }));
   audio.onUnlock = () => { if (S.ctx.state !== 'running') S.ctx.resume().catch(() => {}); if (S.want) { const w = S.want; S.want = null; playMusic(w, true); } };
 }
 async function decode(url) { const r = await fetch(url); const a = await r.arrayBuffer(); return await new Promise((res, rej) => S.ctx.decodeAudioData(a, res, rej)); }

@@ -19,7 +19,7 @@ OUT = os.path.join(ROOT, 'precache.json')
 INCLUDE_DIRS = ('art', 'audio', 'fonts', 'icons', 'kit', 'src')
 ROOT_FILES = ('app.webmanifest', 'index.html')
 SKIP_DIRS = {'docs', 'tools', 'tests', 'refs', 'node_modules', '__pycache__', '.git'}
-MUST = ('audio/music/title.mp3', 'audio/sfx/jump.wav', 'audio/music/music.json', 'index.html')
+MUST = ('audio/music/title.mp3', 'audio/sfx/jump.m4a', 'audio/music/music.json', 'index.html')
 
 
 def build_urls():

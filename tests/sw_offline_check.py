@@ -6,7 +6,7 @@ real byte ranges). A fresh headless Chromium loads the game, waits until the ser
 worker controls the page and the title canvas has rendered, then goes offline and
 reloads. The title must render with no failed requests, no console errors and no
 page errors. One key press unlocks audio. Range fetches for the title theme and
-jump.wav must be served from the cached full file.
+jump.m4a must be served from the cached full file.
 """
 import contextlib
 import fcntl
@@ -78,7 +78,7 @@ RANGE_JS = """async ({ url, size, head, mid }) => {
 }"""
 AUDIO_TYPE = {
     'audio/music/title.mp3': 'audio/mpeg',
-    'audio/sfx/jump.wav': 'audio/wav',
+    'audio/sfx/jump.m4a': 'audio/mp4',
 }
 
 
@@ -90,6 +90,8 @@ class RangeHandler(SimpleHTTPRequestHandler):
 
     def guess_type(self, path):
         ext = os.path.splitext(path)[1].lower()
+        if ext == '.m4a':
+            return 'audio/mp4'
         if ext == '.wav':
             return 'audio/wav'
         if ext == '.mp3':
@@ -359,19 +361,19 @@ def main():
                 cached = page.evaluate(
                     """async () => {
                       const keys = await caches.keys();
-                      const cache = await caches.open('nbd2-app-v28');
+                      const cache = await caches.open('nbd2-app-v29');
                       const urls = (await cache.keys()).map((req) => req.url);
                       return {
                         keys,
                         n: urls.length,
                         title: urls.some((u) => u.endsWith('/audio/music/title.mp3')),
-                        jump: urls.some((u) => u.endsWith('/audio/sfx/jump.wav')),
+                        jump: urls.some((u) => u.endsWith('/audio/sfx/jump.m4a')),
                       };
                     }"""
                 )
                 check(
-                    'install precached title.mp3 and audio/sfx/jump.wav',
-                    cached.get('title') and cached.get('jump') and 'nbd2-app-v28' in cached.get('keys', []),
+                    'install precached title.mp3 and audio/sfx/jump.m4a',
+                    cached.get('title') and cached.get('jump') and 'nbd2-app-v29' in cached.get('keys', []),
                     str(cached),
                 )
 
@@ -450,7 +452,7 @@ def main():
                     str(got_title),
                 )
 
-                for rel in ('audio/music/title.mp3', 'audio/sfx/jump.wav'):
+                for rel in ('audio/music/title.mp3', 'audio/sfx/jump.m4a'):
                     size = os.path.getsize(os.path.join(ROOT, rel))
                     head = file_head(rel, 0, 1024)
                     mid = file_head(rel, 100, 32)

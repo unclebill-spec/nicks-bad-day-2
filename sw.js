@@ -5,13 +5,13 @@
 // Audio (.mp3 .wav .ogg) with a Range header is sliced from the cached full file (206 or 416). A miss falls through
 // to the network, and while online the full file is cached in the background without a Range header. Non-audio
 // Range requests are still left to the browser.
-const CACHE = 'nbd2-app-v28';
+const CACHE = 'nbd2-app-v29';
 const V = CACHE.search(/-v\d+/);
 const PREFIX = V >= 0 ? CACHE.slice(0, V + 1) : CACHE;
 const MAX_BYTES = 12 * 1024 * 1024;
 const SHELL = ['./', 'index.html', 'app.webmanifest'];
 const PRECACHE_CONCURRENCY = 6;
-const AUDIO_EXT = /\.(mp3|wav|ogg)$/i;
+const AUDIO_EXT = /\.(mp3|wav|ogg|m4a|aac)$/i;
 const inflightFull = new Map();
 
 function tooBig(res) {
